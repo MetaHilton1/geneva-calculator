@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор переезда и услуг — Женева</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Калькулятор услуг (CHF)</h1>
+
+  <!-- 1. ПЕРЕЕЗД -->
+  <div class="field">
+    <label for="apartmentType">1. Переезд — размер квартиры:</label>
+    <select id="apartmentType">
+      <option value="0">Переезд не нужен — 0 CHF</option>
+      <option value="350" selected>Студия (~20–30 м²) — от 350 CHF</option>
+      <option value="500">1 комната (~35–45 м²) — от 500 CHF</option>
+      <option value="750">2 комнаты (~50–65 м²) — от 750 CHF</option>
+      <option value="1050">3 комнаты (~70–85 м²) — от 1050 CHF</option>
+      <option value="1400">4 комнаты (~90–110 м²) — от 1400 CHF</option>
+      <option value="1800">5 комнат (~115–140 м²) — от 1800 CHF</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="area">Примерная площадь (м²):</label>
+    <input id="area" type="number" value="30" min="10" placeholder="Например, 45">
+  </div>
+
+  <hr style="margin: 18px 0; border: none; border-top: 1px solid #e5e7eb;">
+
+  <!-- 2. ДОП. УСЛУГИ -->
+  <div class="field">
+    <span>2. Дополнительные работы:</span>
+    <label><input type="checkbox" class="extra-service" value="150" data-name="упаковка"> Упаковка вещей (+150 CHF)</label>
+    <label><input type="checkbox" class="extra-service" value="120" data-name="сборка/разборка мебели"> Сборка / разборка мебели (+120 CHF)</label>
+    <label><input type="checkbox" class="extra-service" value="80" data-name="стиральная машина"> Подключение / отключение стиральной машины (+80 CHF)</label>
+    <label style="margin-top: 4px; color: #4b5563;"><input id="noExtrasCheck" type="checkbox"> Это не нужно</label>
+  </div>
+
+  <hr style="margin: 18px 0; border: none; border-top: 1px solid #e5e7eb;">
+
+  <!-- 3. ДОСТАВКА С МАГАЗИНА -->
+  <div class="field">
+    <label>
+      <input id="deliveryCheck" type="checkbox">
+      3. Доставка мебели с магазина (+25 CHF / км)
+    </label>
+  </div>
+
+  <div id="deliveryBox" style="display: none;">
+    <div class="field">
+      <label for="address">Адрес магазина / доставки:</label>
+      <input id="address" type="text" placeholder="Например, IKEA Vernier / Rue de Lyon">
+    </div>
+
+    <div class="field">
+      <label for="km">Расстояние (км):</label>
+      <input id="km" type="number" value="10" min="0" step="0.1">
+    </div>
+  </div>
+
+  <hr style="margin: 18px 0; border: none; border-top: 1px solid #e5e7eb;">
+
+  <!-- 4. ПАРКОВКА -->
+  <div class="field">
+    <label for="parking">4. Парковка у подъезда (для информации):</label>
+    <select id="parking">
+      <option value="Есть парковка у подъезда">Есть парковка у подъезда</option>
+      <option value="Нет парковки / синяя зона">Нет парковки / только синяя зона</option>
+      <option value="Подземный паркинг (нужна высота)">Подземный паркинг (уточнить высоту)</option>
+    </select>
+  </div>
+
+  <hr style="margin: 18px 0; border: none; border-top: 1px solid #e5e7eb;">
+
+  <!-- 5. КОНТАКТЫ И СКИДКА 10% -->
+  <div class="field">
+    <label for="clientName">Ваше имя (для скидки 10%):</label>
+    <input id="clientName" type="text" placeholder="Например, Богдан">
+  </div>
+
+  <div class="field">
+    <label for="clientContact">Телефон или e-mail:</label>
+    <input id="clientContact" type="text" placeholder="+41 ... или name@mail.com">
+  </div>
+
+  <button id="calcBtn">Посчитать</button>
+  <button id="resetBtn" type="button">Сбросить</button>
+  <button id="copyBtn" type="button">Копировать заявку</button>
+  <p id="result">Итого: —</p>
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
